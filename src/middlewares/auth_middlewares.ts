@@ -5,10 +5,12 @@ export const auth_error_middleware = (
     error: Error,
     req: Request,
     res: Response, next: NextFunction,
-   ) => {
-      if (error instanceof j.ValidationError) {
+) => {
+    console.log(error)
+    if (error instanceof j.ValidationError) {
+        
         return res.status(422).json({
-            message: error.message.replaceAll('"','')
+            message: error.message.replaceAll('"', '')
         });
     }
 
