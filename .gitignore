@@ -1,4 +1,17 @@
-node_modules
-/src/generated/prisma
+# Dependencies
+node_modules/
+
+# Environment variables
 .env
-servicekey.json
+.env.*
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
