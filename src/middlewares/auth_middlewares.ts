@@ -8,12 +8,10 @@ export const auth_error_middleware = (
 ) => {
     console.log(error)
     if (error instanceof j.ValidationError) {
-        
         return res.status(422).json({
             message: error.message.replaceAll('"', '')
         });
     }
-
     return res.status(500).json({
         message: "Internal server error"
     });

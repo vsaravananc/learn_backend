@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { auth_register } from "../schemas/auth_schemas";
+import { auth_register , auth_login } from "../schemas/auth_schemas";
 import { hash_it } from "../helpers/auth_helpers";
 
 export const register_user = async (req: Request, res: Response): Promise<void> => {
@@ -13,5 +13,10 @@ export const register_user = async (req: Request, res: Response): Promise<void> 
             password: undefined,
         }
     });
+}
+
+export const login_user = async (req: Request, res: Response): Promise<void> => {
+    const schema = await auth_login.validateAsync(req.body);
+    res.status(201).json(schema)
 }
 
