@@ -29,7 +29,14 @@ export const register_user = async (req: Request, res: Response): Promise<void> 
 
 export const login_user = async (req: Request, res: Response): Promise<void> => {
     const schema = await auth_login.validateAsync(req.body);
-
+    const { email, password } = schema;
+    const user = await prisma.user.findUniqueOrThrow(
+        {
+            where: {
+                email: email
+            }
+        }
+    )
     res.status(201).json(schema)
 }
 
