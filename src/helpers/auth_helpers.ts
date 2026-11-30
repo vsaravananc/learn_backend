@@ -6,3 +6,10 @@ export const hash_it = (
 ): Promise<string> => {
     return b.hash(word, salt);
 };
+
+export const verify_it = (
+    hash: string, 
+    password: string
+): Promise<boolean> => {
+    return b.compare(password, hash)
+}
