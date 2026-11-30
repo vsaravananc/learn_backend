@@ -6,7 +6,8 @@ import { prisma_error_handler } from "../helpers/prisma_error_helper";
 export const auth_error_middleware = (
     error: Error,
     req: Request,
-    res: Response, next: NextFunction,
+    res: Response, 
+    next: NextFunction,
 ) => {
     console.log(error)
     if (error instanceof j.ValidationError) {
