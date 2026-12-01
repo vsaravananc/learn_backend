@@ -18,6 +18,10 @@ export const auth_error_middleware = (
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
         prisma_error_handler(res,error.code)
     }
+    console.log(error)
+    if (res.headersSent) {
+        return next(error)
+    }
     return res.status(500).json({
         message: "Internal server error"
     });
