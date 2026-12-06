@@ -46,9 +46,6 @@ export const login_user = async (req: Request, res: Response): Promise<void> => 
         })
         return;
     }
-    console.log(user)
-    console.log(password)
-
     const isVerified = await verify_it(user!.password, password)
 
     if (!isVerified) {
@@ -67,11 +64,13 @@ export const login_user = async (req: Request, res: Response): Promise<void> => 
         }
     )
 
+    const hast_refresh = await hash_it(refresh_token)
+
     await prisma.refresh.create({
         data: {
-            refresh_toke: refresh_token
+            refresh_toke: hast_refresh
         }
-    })
+    });
 
     res.status(201).json({
         'success': true,
@@ -82,3 +81,26 @@ export const login_user = async (req: Request, res: Response): Promise<void> => 
     })
 }
 
+export const uploadProfile = async (req: Request, res: Response): Promise<void> => {
+    const profile = req.file?.path;
+    if (!profile) {
+        res.status(200).json({
+            "success": false,
+            "message": "profile does't updated."
+        })
+        return;
+    }
+    const user = await prisma.user.update({
+        where: {
+            user_id: req.user?.user_id
+        },
+        data: {
+            profile
+        }
+    })
+
+    res.status(201).json({
+        ...user,
+        password: undefined
+    })
+}

@@ -16,3 +16,16 @@ export const create_tokens = (payload: string | object | Buffer<ArrayBufferLike>
     return { refresh_token, access_token }
 }
 
+export const decod_token = (token: string) => {
+    try {
+        const decoded = jwt.verify(token, PUBLIC_KEY, {
+            algorithms: ['PS256']
+        });
+        if(!decoded || typeof decoded !== 'object'){
+            return null
+        }
+        return decoded;
+    } catch (error) {
+        return null;
+    }
+}
